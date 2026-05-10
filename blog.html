@@ -8,228 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #0d1b2a;
-            --navy-mid: #112240;
-            --navy-light: #1a2f4a;
-            --gray-light: #8892a4;
-            --purple-blue: #5b6ee1;
-            --purple-soft: #7b8cde;
-            --accent: #64ffda;
-            --white: #e8eaf0;
-            --white-soft: #a8b2c8;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            background-color: var(--navy);
-            color: var(--white);
-            font-family: 'Syne', sans-serif;
-            min-height: 100vh;
-        }
-
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 60px;
-            height: 68px;
-            background: rgba(13, 27, 42, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(91, 110, 225, 0.18);
-        }
-
-        .nav-logo {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.85rem;
-            color: var(--accent);
-            letter-spacing: 0.04em;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 36px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--white-soft);
-            transition: color 0.25s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px; left: 0;
-            width: 0; height: 2px;
-            background: var(--purple-blue);
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover { color: var(--white); }
-        .nav-links a:hover::after { width: 100%; }
-        .nav-links a.active { color: var(--purple-soft); }
-        .nav-links a.active::after { width: 100%; }
-
-        .page-hero {
-            padding: 140px 80px 60px;
-            background: var(--navy-mid);
-            border-bottom: 1px solid rgba(91,110,225,0.15);
-        }
-
-        .page-hero-inner { max-width: 1100px; margin: 0 auto; }
-
-        .section-label {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.72rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 8px;
-        }
-
-        .page-title {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: var(--white);
-            margin-bottom: 12px;
-        }
-
-        .page-sub { font-size: 1rem; color: var(--white-soft); }
-
-        /* Blog layout */
-        .blog-content {
-            padding: 60px 80px;
-        }
-
-        .blog-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 28px;
-        }
-
-        .article-card {
-            background: var(--navy-mid);
-            border: 1px solid rgba(91,110,225,0.18);
-            border-radius: 18px;
-            padding: 0;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        .article-card.visible {
-            opacity: 1;
-            transform: none;
-        }
-
-        .article-card:hover {
-            border-color: var(--purple-blue);
-            transform: translateY(-6px);
-            box-shadow: 0 16px 40px rgba(91,110,225,0.15);
-        }
-
-        .card-top {
-            padding: 28px 28px 20px;
-            flex: 1;
-        }
-
-        .card-emoji {
-            font-size: 2.2rem;
-            margin-bottom: 16px;
-            display: block;
-        }
-
-        .card-category {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 10px;
-        }
-
-        .card-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--white);
-            margin-bottom: 14px;
-            line-height: 1.35;
-        }
-
-        .card-body {
-            font-size: 0.88rem;
-            line-height: 1.75;
-            color: var(--white-soft);
-        }
-
-        .card-footer {
-            padding: 20px 28px;
-            border-top: 1px solid rgba(91,110,225,0.12);
-        }
-
-        .read-more {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Space Mono', monospace;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: var(--purple-soft);
-            text-decoration: none;
-            transition: color 0.2s, gap 0.2s;
-        }
-
-        .read-more:hover { color: var(--accent); gap: 12px; }
-
-        .reveal-delay-1 { transition-delay: 0s; }
-        .reveal-delay-2 { transition-delay: 0.12s; }
-        .reveal-delay-3 { transition-delay: 0.24s; }
-
-        footer {
-            background: var(--navy-mid);
-            border-top: 1px solid rgba(91,110,225,0.15);
-            padding: 32px 80px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .footer-text {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--gray-light);
-        }
-
-        .footer-links a {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--purple-soft);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover { color: var(--accent); }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -259,9 +38,9 @@
                     <p class="card-category">Kecerdasan Buatan</p>
                     <h2 class="card-title">Machine Learning dalam Pendidikan</h2>
                     <p class="card-body">
-                        Machine Learning memungkinkan sistem belajar dari data secara mandiri. 
-                        Di dunia pendidikan, teknologi ini membuka peluang personalisasi pembelajaran, 
-                        analisis performa siswa, dan rekomendasi materi yang adaptif — 
+                        Machine Learning memungkinkan sistem belajar dari data secara mandiri.
+                        Di dunia pendidikan, teknologi ini membuka peluang personalisasi pembelajaran,
+                        analisis performa siswa, dan rekomendasi materi yang adaptif —
                         menjadikan proses belajar mengajar jauh lebih efektif dan tepat sasaran.
                     </p>
                 </div>
@@ -280,9 +59,9 @@
                     <p class="card-category">Ilmu Hayati & Komputasi</p>
                     <h2 class="card-title">Bioinformatics</h2>
                     <p class="card-body">
-                        Bioinformatics memadukan biologi, komputer, dan statistik untuk menganalisis 
-                        data biologis seperti DNA dan protein. Dengan komputasi modern, para peneliti 
-                        dapat memahami struktur genetik, mengidentifikasi penyakit, dan 
+                        Bioinformatics memadukan biologi, komputer, dan statistik untuk menganalisis
+                        data biologis seperti DNA dan protein. Dengan komputasi modern, para peneliti
+                        dapat memahami struktur genetik, mengidentifikasi penyakit, dan
                         mempercepat pengembangan obat secara signifikan.
                     </p>
                 </div>
@@ -301,9 +80,9 @@
                     <p class="card-category">Keamanan Digital</p>
                     <h2 class="card-title">Cybersecurity</h2>
                     <p class="card-body">
-                        Cybersecurity adalah upaya melindungi sistem, jaringan, dan data dari 
-                        serangan digital. Seiring meningkatnya ketergantungan kita pada teknologi, 
-                        keamanan siber menjadi fondasi penting untuk menjaga privasi dan integritas 
+                        Cybersecurity adalah upaya melindungi sistem, jaringan, dan data dari
+                        serangan digital. Seiring meningkatnya ketergantungan kita pada teknologi,
+                        keamanan siber menjadi fondasi penting untuk menjaga privasi dan integritas
                         informasi — menggunakan enkripsi, autentikasi, dan monitoring aktif.
                     </p>
                 </div>
@@ -324,13 +103,6 @@
         </div>
     </footer>
 
-    <script>
-        const cards = document.querySelectorAll('.article-card');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.1 });
-        cards.forEach(c => observer.observe(c));
-    </script>
-
+    <script src="script.js"></script>
 </body>
 </html>
